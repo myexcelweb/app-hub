@@ -1,12 +1,22 @@
 {
-  "versionName": "4.7.7",
-  "versionCode": 42,
+  "versionName": "4.8.0",
+  "versionCode": 43,
   "apkUrl": "https://app-store-hp.netlify.app/apks/Calendar-Plus.apk",
-  "sha256": "559ff1f1a80588a7708bb4fd25b62e4e6fb5e9e572914861464bd04bf25d90c7",
-  "sizeMb": 7.3,
+  "sha256": "59f9314d8ffd7b0b33b855407b319d590efa7f9449d9a0e4bb6f10cf20611017",
+  "sizeMb": 6.7,
   "minSdk": "Android 8.0+",
-  "releasedOn": "2026-09-29",
+  "releasedOn": "2026-12-17",
   "changelog": [
+    {
+      "version": "4.8.0",
+      "date": "Dec 17",
+      "notes": [
+        "New Calendar Plus logo and name across the app",
+        "Redesigned Events tab with an Up next card",
+        "Days with your events are now highlighted in the calendar",
+        "New About, licence and disclaimer page in Settings"
+      ]
+    },
     {
       "version": "4.7.7",
       "date": "Sep 29",
