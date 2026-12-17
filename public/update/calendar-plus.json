@@ -1,12 +1,20 @@
 {
-  "versionName": "4.8.0",
-  "versionCode": 43,
+  "versionName": "4.8.1",
+  "versionCode": 44,
   "apkUrl": "https://app-store-hp.netlify.app/apks/Calendar-Plus.apk",
-  "sha256": "59f9314d8ffd7b0b33b855407b319d590efa7f9449d9a0e4bb6f10cf20611017",
+  "sha256": "227dee6a1cef5af1ce34015192684beeb1d424abef6cca56b86e987c20cfa80f",
   "sizeMb": 6.7,
   "minSdk": "Android 8.0+",
   "releasedOn": "2026-12-17",
   "changelog": [
+    {
+      "version": "4.8.1",
+      "date": "Dec 17",
+      "notes": [
+        "New sparkle symbol and background on the event screen, replacing the balloon and party popper",
+        "New sparkle picture for events without a photo"
+      ]
+    },
     {
       "version": "4.8.0",
       "date": "Dec 17",
