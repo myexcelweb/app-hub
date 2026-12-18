@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Github, ArrowUpRight, Layers } from "lucide-react";
 import { APPS } from "./apps.config.js";
-import AppDock from "./components/AppDock.jsx";
+import HomePage from "./components/HomePage.jsx";
 import ReleaseDetail from "./components/ReleaseDetail.jsx";
 
 // The app a link points to: /tallyroll, or the older ?app=tallyroll form. null = no (known) app in the link.
@@ -15,13 +15,11 @@ function idFromUrl() {
 const LINKED_ID = idFromUrl();
 
 export default function App() {
-  const single = LINKED_ID !== null;
-  const [activeId, setActiveId] = useState(LINKED_ID ?? APPS[0]?.id);
-  const activeApp = APPS.find((a) => a.id === activeId) || APPS[0];
+  const activeApp = APPS.find((a) => a.id === LINKED_ID) || null;
+  const single = activeApp !== null;
 
   useEffect(() => {
-    if (!activeApp) return;
-    // One-app page: tidy ?app=x into /x. Library page: keep the plain address, so it stays the full library.
+    // One-app page: tidy ?app=x into /x. Home page: keep the plain address ("/nonsense" becomes "/").
     const path = single ? `/${activeApp.id}` : "/";
     if (window.location.pathname !== path || window.location.search) window.history.replaceState(null, "", path + window.location.hash);
     document.title = single ? `${activeApp.name} — Download for Android` : "App Library — Parimal Hodar";
@@ -87,25 +85,18 @@ export default function App() {
           </a>
         </nav>
 
-        <div
-          className="app-layout"
-          style={{
-            display: "grid",
-            gridTemplateColumns: single ? "minmax(0, 760px)" : "260px 1fr",
-            justifyContent: single ? "center" : undefined,
-            gap: 40,
-            alignItems: "start",
-          }}
-        >
-          {!single && <AppDock apps={APPS} activeId={activeApp?.id} onSelect={setActiveId} />}
-          {activeApp ? (
-            <ReleaseDetail app={activeApp} />
+        {/* Home page: app cards. An app's own link (/tallyroll): just that app's page. */}
+        {!single ? (
+          APPS.length ? (
+            <HomePage apps={APPS} />
           ) : (
-            <div style={{ color: "var(--muted)" }}>
-              Add an app to src/apps.config.js to get started.
-            </div>
-          )}
-        </div>
+            <div style={{ color: "var(--muted)" }}>Add an app to src/apps.config.js to get started.</div>
+          )
+        ) : (
+          <div style={{ maxWidth: 760, margin: "0 auto" }}>
+            <ReleaseDetail app={activeApp} />
+          </div>
+        )}
 
         <footer
           style={{
@@ -125,11 +116,6 @@ export default function App() {
         </footer>
       </div>
 
-      <style>{`
-        @media (max-width: 780px) {
-          .app-layout { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </div>
   );
 }
