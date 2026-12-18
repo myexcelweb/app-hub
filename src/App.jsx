@@ -38,7 +38,10 @@ export default function App() {
             padding: "8px 0 40px",
           }}
         >
-          <div
+          {/* "App Library" always leads to the full library (all apps), also from a one-app page like /tallyroll */}
+          <a
+            href="/"
+            title="See all apps"
             style={{
               display: "flex",
               alignItems: "center",
@@ -46,6 +49,8 @@ export default function App() {
               fontFamily: "var(--font-display)",
               fontWeight: 700,
               fontSize: 19,
+              color: "inherit",
+              textDecoration: "none",
             }}
           >
             <span
@@ -63,7 +68,7 @@ export default function App() {
               <Layers size={16} />
             </span>
             App Library
-          </div>
+          </a>
           <a
             href="https://github.com"
             target="_blank"
