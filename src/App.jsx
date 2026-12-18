@@ -4,24 +4,28 @@ import { APPS } from "./apps.config.js";
 import AppDock from "./components/AppDock.jsx";
 import ReleaseDetail from "./components/ReleaseDetail.jsx";
 
-// Which app the link points to: /tallyroll, or the older ?app=tallyroll form. Unknown or empty -> first app.
+// The app a link points to: /tallyroll, or the older ?app=tallyroll form. null = no (known) app in the link.
 function idFromUrl() {
   const url = new URL(window.location.href);
   const wanted = (url.searchParams.get("app") || url.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
-  return APPS.find((a) => a.id.toLowerCase() === wanted)?.id ?? APPS[0]?.id;
+  return APPS.find((a) => a.id.toLowerCase() === wanted)?.id ?? null;
 }
+// Opened from an app's own link (e.g. shared from inside TallyRoll): show only that app, no list of the others.
+// The plain address (app-store-hp.netlify.app) still shows the whole library.
+const LINKED_ID = idFromUrl();
 
 export default function App() {
-  const [activeId, setActiveId] = useState(idFromUrl);
+  const single = LINKED_ID !== null;
+  const [activeId, setActiveId] = useState(LINKED_ID ?? APPS[0]?.id);
   const activeApp = APPS.find((a) => a.id === activeId) || APPS[0];
 
-  // Each app has its own shareable link: app-store-hp.netlify.app/<app id> (e.g. /tallyroll)
   useEffect(() => {
     if (!activeApp) return;
-    const path = `/${activeApp.id}`;
-    if (window.location.pathname !== path) window.history.replaceState(null, "", path + window.location.hash);
-    document.title = `${activeApp.name} — App Library`;
-  }, [activeApp]);
+    // One-app page: tidy ?app=x into /x. Library page: keep the plain address, so it stays the full library.
+    const path = single ? `/${activeApp.id}` : "/";
+    if (window.location.pathname !== path || window.location.search) window.history.replaceState(null, "", path + window.location.hash);
+    document.title = single ? `${activeApp.name} — Download for Android` : "App Library — Parimal Hodar";
+  }, [activeApp, single]);
 
   return (
     <div style={{ minHeight: "100vh" }}>
@@ -82,12 +86,13 @@ export default function App() {
           className="app-layout"
           style={{
             display: "grid",
-            gridTemplateColumns: "260px 1fr",
+            gridTemplateColumns: single ? "minmax(0, 760px)" : "260px 1fr",
+            justifyContent: single ? "center" : undefined,
             gap: 40,
             alignItems: "start",
           }}
         >
-          <AppDock apps={APPS} activeId={activeApp?.id} onSelect={setActiveId} />
+          {!single && <AppDock apps={APPS} activeId={activeApp?.id} onSelect={setActiveId} />}
           {activeApp ? (
             <ReleaseDetail app={activeApp} />
           ) : (
