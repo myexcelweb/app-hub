@@ -1,0 +1,32 @@
+{
+  "versionName": "1.1.0",
+  "versionCode": 2,
+  "apkUrl": "https://app-store-hp.netlify.app/apks/TallyRoll.apk",
+  "sha256": "dec6f77a742a260033e94148eee25140603cc5335b9819d1d33ada3eadd68843",
+  "sizeMb": 2.9,
+  "minSdk": "Android 5.1+",
+  "releasedOn": "2026-12-18",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "Dec 18",
+      "notes": [
+        "New x = text key: make formulas from names, like y = 2x",
+        "New ( and ) keys: brackets on any line, with the answer lined up in the number column",
+        "+GST and -GST lines now show the amount first, like other lines",
+        "New example tapes that explain names, formulas, brackets and GST",
+        "New logo, new Settings page and an About page",
+        "Select and delete several tapes at once; clear a tape from the top bar",
+        "Check for updates and Share this app in Settings; the app now tells you when a new version is out",
+        "Fixes: undo after clearing a tape, tape scrolling after typing in a panel"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "",
+      "notes": [
+        "First release: an editable paper-tape calculator with GST, names, memory and sample tapes"
+      ]
+    }
+  ]
+}

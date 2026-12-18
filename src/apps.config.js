@@ -41,6 +41,18 @@ export const APPS = [
     updateJsonUrl: "https://app-store-hp.netlify.app/update/birthday-pro.json",
     fallbackApkUrl: "https://app-store-hp.netlify.app/apks/Birthday-Pro.apk",
   },
+  {
+    id: "tallyroll",
+    name: "TallyRoll",
+    tagline: "A calculator with a paper tape you can edit.",
+    description:
+      "Type sums line by line like a paper tape, fix any number and every total updates. One-tap +GST / -GST, brackets, and names and formulas like x = 7 and y = 2x. Your tapes stay on your phone.",
+    icon: "Variable",
+    accent: "#7FA8F5",
+    accent2: "#F3C34A",
+    updateJsonUrl: "https://app-store-hp.netlify.app/update/tallyroll.json",
+    fallbackApkUrl: "https://app-store-hp.netlify.app/apks/TallyRoll.apk",
+  },
 
   // Example of a third app — copy this block and edit to add more:
   // {
