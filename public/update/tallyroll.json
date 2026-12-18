@@ -1,12 +1,20 @@
 {
-  "versionName": "1.1.0",
-  "versionCode": 2,
+  "versionName": "1.1.1",
+  "versionCode": 3,
   "apkUrl": "https://app-store-hp.netlify.app/apks/TallyRoll.apk",
-  "sha256": "dec6f77a742a260033e94148eee25140603cc5335b9819d1d33ada3eadd68843",
+  "sha256": "f8d488b7183acf10388e476f83e1d2a53c9a8ccdf425e6f45d3f1aaaee2d4939",
   "sizeMb": 2.9,
   "minSdk": "Android 5.1+",
   "releasedOn": "2026-12-18",
   "changelog": [
+    {
+      "version": "1.1.1",
+      "date": "Dec 18",
+      "notes": [
+        "The top line of the tape no longer shows cut in half under the title bar",
+        "Share this app now sends the TallyRoll download page instead of the bare APK file"
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "Dec 18",

@@ -1,12 +1,27 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Github, ArrowUpRight, Layers } from "lucide-react";
 import { APPS } from "./apps.config.js";
 import AppDock from "./components/AppDock.jsx";
 import ReleaseDetail from "./components/ReleaseDetail.jsx";
 
+// Which app the link points to: /tallyroll, or the older ?app=tallyroll form. Unknown or empty -> first app.
+function idFromUrl() {
+  const url = new URL(window.location.href);
+  const wanted = (url.searchParams.get("app") || url.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
+  return APPS.find((a) => a.id.toLowerCase() === wanted)?.id ?? APPS[0]?.id;
+}
+
 export default function App() {
-  const [activeId, setActiveId] = useState(APPS[0]?.id);
+  const [activeId, setActiveId] = useState(idFromUrl);
   const activeApp = APPS.find((a) => a.id === activeId) || APPS[0];
+
+  // Each app has its own shareable link: app-store-hp.netlify.app/<app id> (e.g. /tallyroll)
+  useEffect(() => {
+    if (!activeApp) return;
+    const path = `/${activeApp.id}`;
+    if (window.location.pathname !== path) window.history.replaceState(null, "", path + window.location.hash);
+    document.title = `${activeApp.name} — App Library`;
+  }, [activeApp]);
 
   return (
     <div style={{ minHeight: "100vh" }}>
