@@ -1,12 +1,19 @@
 {
-  "versionName": "4.8.2",
-  "versionCode": 45,
+  "versionName": "4.8.3",
+  "versionCode": 46,
   "apkUrl": "https://app-store-hp.netlify.app/apks/Calendar-Plus.apk",
-  "sha256": "f71b8bb45dc1e8f13d3b205869d35cd99a8ae02fdc1d3090d1c4f488ee315009",
+  "sha256": "77d96a8a6d40d104eb211bb36ff37fac109ff64a93bba3b4161b37b1dadd7bf5",
   "sizeMb": 6.7,
   "minSdk": "Android 8.0+",
   "releasedOn": "2026-12-18",
   "changelog": [
+    {
+      "version": "4.8.3",
+      "date": "Dec 18",
+      "notes": [
+        "\"Download this app\" and \"Open in browser\" now open the Calendar Plus download page too; nothing downloads until you tap Download APK there"
+      ]
+    },
     {
       "version": "4.8.2",
       "date": "Dec 18",
