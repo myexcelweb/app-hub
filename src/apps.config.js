@@ -46,7 +46,7 @@ export const APPS = [
     name: "TallyRoll",
     tagline: "A calculator with a paper tape you can edit.",
     description:
-      "Type sums line by line like a paper tape, fix any number and every total updates. One-tap +GST / -GST, brackets, and names and formulas like x = 7 and y = 2x. Your tapes stay on your phone.",
+      "Type sums line by line like a paper tape, fix any number and every total updates. One-tap +GST / -GST, brackets, powers and roots, and variables and formulas like x = 7 and y = 2x. Your tapes stay on your phone.",
     icon: "Variable",
     accent: "#7FA8F5",
     accent2: "#F3C34A",

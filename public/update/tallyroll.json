@@ -1,12 +1,24 @@
 {
-  "versionName": "1.1.1",
-  "versionCode": 3,
+  "versionName": "1.2.0",
+  "versionCode": 4,
   "apkUrl": "https://app-store-hp.netlify.app/apks/TallyRoll.apk",
-  "sha256": "f8d488b7183acf10388e476f83e1d2a53c9a8ccdf425e6f45d3f1aaaee2d4939",
+  "sha256": "c9fbd3913922da70c3b60cd62f9cfc046aeaf6d8006f5f62834265b9def55785",
   "sizeMb": 2.9,
   "minSdk": "Android 5.1+",
-  "releasedOn": "2026-12-18",
+  "releasedOn": "2026-12-19",
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "Dec 19",
+      "notes": [
+        "New K2 keypad: x², x³, xⁿ, √, ³√, ⁿ√, 1/x and +/−, plus fx (formula) and Var (variables) keys",
+        "New NAV keypad: cut, copy, paste, select mode, arrows, line start/end, top/bottom, undo/redo and delete line",
+        "Save a result as a variable with \"=\", e.g. 8 = primary_cost; a plain word after a result is just a note",
+        "A short ⚠ was … note when a variable is set again",
+        "Settings: tape font size, keypad size (keys and text), keypad when the app opens, and Reset all settings",
+        "Long-press now selects a word, and ⌫ is top-right on every keypad"
+      ]
+    },
     {
       "version": "1.1.1",
       "date": "Dec 18",
